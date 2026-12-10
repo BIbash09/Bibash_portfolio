@@ -42,25 +42,24 @@ html[data-theme] {
 }
 
 [data-theme='dark'] {
-[data-theme='dark'] {
-  --bg: #1b1f27;
-  --bg-2: #1f242d;
-  --bg-3: #252b35;
-  --section-bg: #1b1f27;
-  --surface: #232831;
-  --surface-hover: #2b313c;
-  --border: #323946;
-  --border-hover: #4a5365;
-  --text: #e9e6dc;
-  --text-muted: #a9aebb;
-  --text-soft: #c8ccd6;
-  --accent: #c9a86a;
-  --accent-hover: #dbbf86;
-  --on-accent: #1b1f27;
-  --accent-subtle: rgba(201, 168, 106, 0.10);
-  --accent-glow: rgba(201, 168, 106, 0.18);
+  --bg: #131416;
+  --bg-2: #17181b;
+  --bg-3: #1c1d21;
+  --section-bg: #131416;
+  --surface: #1a1b1f;
+  --surface-hover: #222328;
+  --border: #2b2d33;
+  --border-hover: #44474f;
+  --text: #e2e3e6;
+  --text-muted: #9a9da6;
+  --text-soft: #c0c2c8;
+  --accent: #c8cad0;
+  --accent-hover: #e2e3e6;
+  --on-accent: #131416;
+  --accent-subtle: rgba(255, 255, 255, 0.06);
+  --accent-glow: rgba(255, 255, 255, 0.05);
 }
-}
+
 
 html { scroll-behavior: smooth; }
 

@@ -7,9 +7,9 @@ function getInitialTheme() {
     const savedTheme = window.localStorage.getItem('portfolio-theme');
     if (savedTheme) return savedTheme === 'dark';
   } catch {
-    // Continue with the system preference when storage is unavailable.
+    // Storage unavailable: use the default below.
   }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return false; // light by default
 }
 
 export function ThemeProvider({ children }) {
