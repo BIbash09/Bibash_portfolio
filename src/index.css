@@ -16,49 +16,50 @@ html[data-theme] {
   --orange-light: #ffb04d;
   --orange-glow: rgba(247, 148, 29, 0.28);
   --orange-subtle: rgba(247, 148, 29, 0.08);
+  --orange: var(--accent);
+  --orange-dark: var(--accent);
+  --orange-light: var(--accent-hover);
+  --orange-glow: var(--accent-glow);
+  --orange-subtle: var(--accent-subtle);
+}
+[data-theme='light'] {
+  --bg: #f5efe3;          /* aged paper */
+  --bg-2: #efe7d6;
+  --bg-3: #e8dec9;
+  --section-bg: #f5efe3;
+  --surface: #fbf7ee;
+  --surface-hover: #f3ecdc;
+  --border: #e0d6c0;
+  --border-hover: #c9b99a;
+  --text: #2e2a24;
+  --text-muted: #6b6355;
+  --text-soft: #4d463a;
+  --accent: #8f4a36;      /* muted terracotta */
+  --accent-hover: #773b2a;
+  --on-accent: #fbf7ee;
+  --accent-subtle: rgba(143, 74, 54, 0.08);
+  --accent-glow: rgba(143, 74, 54, 0.15);
 }
 
 [data-theme='dark'] {
-  --bg: #050717;
-  --bg-2: #091127;
-  --bg-3: #111a31;
-  --section-bg: #11223f;
-  --surface: rgba(255,255,255,0.06);
-  --surface-hover: rgba(255,255,255,0.12);
-  --border: rgba(255,255,255,0.1);
-  --border-hover: rgba(138, 200, 255, 0.35);
-  --text: #f3f7ff;
-  --text-muted: #b1c2da;
-  --text-soft: #9ab2d1;
-  --orange: #8ac8ff;
-  --orange-dark: #6db6ff;
-  --orange-light: #c0e3ff;
-  --orange-glow: rgba(138, 200, 255, 0.22);
-  --orange-subtle: rgba(138, 200, 255, 0.08);
-  --accent: var(--orange);
-  --accent-glow: var(--orange-glow);
-  --accent-subtle: var(--orange-subtle);
+[data-theme='dark'] {
+  --bg: #1b1f27;
+  --bg-2: #1f242d;
+  --bg-3: #252b35;
+  --section-bg: #1b1f27;
+  --surface: #232831;
+  --surface-hover: #2b313c;
+  --border: #323946;
+  --border-hover: #4a5365;
+  --text: #e9e6dc;
+  --text-muted: #a9aebb;
+  --text-soft: #c8ccd6;
+  --accent: #c9a86a;
+  --accent-hover: #dbbf86;
+  --on-accent: #1b1f27;
+  --accent-subtle: rgba(201, 168, 106, 0.10);
+  --accent-glow: rgba(201, 168, 106, 0.18);
 }
-
-[data-theme='light'] {
-  --section-bg: #fcfcff;
-  --section-bg-gradient: linear-gradient(135deg, #fefeff 0%, #f9faff 50%, #f5f7ff 100%);
-}
-
-[data-theme='light'] {
-  --bg: #fbfbff;
-  --bg-2: #f3f4fb;
-  --bg-3: #edf0f9;
-  --surface: rgba(15, 20, 45, 0.04);
-  --surface-hover: rgba(15, 20, 45, 0.08);
-  --border: rgba(15, 20, 45, 0.08);
-  --border-hover: rgba(212,120,14,0.45);
-  --text: #121426;
-  --text-muted: #697088;
-  --text-soft: #51576d;
-  --accent: var(--orange-dark);
-  --accent-glow: rgba(212,120,14,0.2);
-  --accent-subtle: rgba(212,120,14,0.07);
 }
 
 html { scroll-behavior: smooth; }
@@ -187,4 +188,48 @@ section { padding: 110px 0; }
   section { padding: 80px 0; }
   .section-title { font-size: 2rem; }
   .section-header { margin-bottom: 44px; }
+}
+/* ── Professional polish ── */
+:root {
+  --radius: 12px;
+  --radius-sm: 8px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-sm: 0 1px 2px rgba(60, 40, 20, 0.06);
+  --shadow-md: 0 8px 24px rgba(60, 40, 20, 0.10);
+}
+
+/* One continuous page: same background, soft fade between sections */
+section { padding: 96px 0; background: transparent; position: relative; }
+section:nth-of-type(even)::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--bg-2) 18%, var(--bg-2) 82%, transparent);
+}
+section > .container { position: relative; z-index: 1; }
+
+.container { max-width: 1080px; }
+
+/* Smooth theme switch and interactions */
+body, .card, .btn, .navbar, .proj-tag, .skill-chip {
+  transition: background-color .35s var(--ease), color .35s var(--ease),
+              border-color .35s var(--ease), box-shadow .35s var(--ease), transform .25s var(--ease);
+}
+
+/* Flat, quiet cards */
+.card { border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-md); }
+
+/* Consistent buttons (no pills) */
+.btn { border-radius: var(--radius-sm); padding: 12px 22px; font-weight: 600; }
+.btn:hover { transform: translateY(-1px); }
+
+/* Headings: calmer */
+.section-title { font-weight: 700; letter-spacing: -0.01em; }
+.section-subtitle { max-width: 56ch; font-size: 1.05rem; }
+p, li { line-height: 1.7; }
+
+/* Translucent navbar */
+.navbar.scrolled {
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
 }
